@@ -51,6 +51,13 @@ Target 6–9 REQs and 12–18 ACs. No reporting, no approval workflow, no auth b
 `StaffingManager` role. Prefer rules CAP can express declaratively (`@assert`, `@mandatory`,
 `@readonly`, calculated elements) and keep custom logic to the allocation and budget checks.
 
+## UI asks Fiori elements cannot do natively
+Do not shrink the ask to what a List Report can show. A timeline / planning board / "who is staffed
+when" is specified as the allowed extension from `CLAUDE.md` rule 3: an Object Page custom section
+with a `sap.m.PlanningCalendar` on the project's assignments (one row per assignment, a bar from
+start to end date, colour by status, today and the project period visible). Write its ACs as
+e2e (visual) checks plus one API check on the data it binds to.
+
 ## Final report (to the caller)
 Short, in French: files written, REQ/AC counts, open decisions with their default,
 readiness verdict.

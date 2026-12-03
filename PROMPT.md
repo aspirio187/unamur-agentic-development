@@ -78,12 +78,21 @@ le parcours du staffing manager dans le navigateur :
 Prends une capture d'écran à chaque étape dans test-results/ et montre-moi le résultat.
 ```
 
-Bonus si le temps le permet (montre le *change request* après signature de la spec) :
+---
+
+## Phase 4 — Change request : la ligne du temps · ~6 min
+
+La spec est signée, l'app tourne… et la cliente revient avec une nouvelle demande.
 
 ```text
-Claire revient : finalement on veut un tarif journalier par défaut selon la fonction
-(rate card). Est-ce un bug ou un change request ? Utilise Spexso change-request.
+Claire revient après la démo : « C'est une app de staffing quand même, je veux voir une ligne du
+temps : qui est staffé quand sur chaque projet, comme un planning. »
+Est-ce dans le scope, un défaut ou un change request ? Lance le workflow `staffing-change` avec
+cette demande : Spexso change-request tranche en citant la spec signée, met à jour la spec,
+puis seuls les agents impactés construisent, et on relance toute la régression.
 ```
+
+Puis montrer dans l'app : Object Page d'un projet → section *Timeline*.
 
 ---
 

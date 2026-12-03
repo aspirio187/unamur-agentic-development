@@ -7,6 +7,9 @@ const ev = input.hook_event_name
 const t = input.tool_name || ''
 const ti = input.tool_input || {}
 
+// skip the desktop app's own plumbing (ccd_* tools, unnamed housekeeping subagents)
+if (t.startsWith('mcp__ccd_') || (ev === 'SubagentStop' && !input.agent_type)) process.exit(0)
+
 if (ev === 'SubagentStop') timeline('agent done', input.agent_type || input.agent_id || '', input)
 else if (ev === 'Stop') timeline('turn done', '', input)
 else if (t === 'Agent' || t === 'Task') timeline('spawn agent', `${ti.subagent_type || 'general'}: ${ti.description || ''}`, input)

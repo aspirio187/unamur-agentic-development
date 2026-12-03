@@ -15,9 +15,10 @@ description: Start, check and open the Staffing CAP app locally (cds watch on po
    - `curl -s http://localhost:4004/odata/v4/staffing/WBSBudgets` → mocked S/4HANA data
 4. Fiori app: http://localhost:4004/staffing/webapp/index.html
    (if the path differs, the CAP index page http://localhost:4004 lists the web apps).
-5. Mocked users (local dev only): `alice` (admin, staffing manager), empty password.
-   If the spec restricts with `@requires: 'StaffingManager'`, add the role to alice in
-   `package.json` → `cds.requires.auth.users.alice.roles`.
+5. No login: in `cds watch` (development profile) auth is `dummy`, the app opens directly.
+   If you ever see "the SAP UI5 component could not be loaded" with a 401 on `$metadata`, someone
+   changed `cds.requires.auth` in `package.json` — restore `"[development]": { "auth": { "kind": "dummy" } }`.
+   Tests keep `mocked` users via the `[test]` profile (`alice` = StaffingManager).
 
 Port busy? `npx cds watch --port 4005` and adjust the URLs.
 Stop it at the end of an automated run so the next run starts clean.

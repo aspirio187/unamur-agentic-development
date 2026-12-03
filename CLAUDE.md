@@ -53,8 +53,9 @@ Fiori app preview: http://localhost:4004/staffing/webapp/index.html (or the link
 
 ## Rules for every agent
 
-1. **Spec first.** No code under `db/`, `srv/` or `app/` until `docs/specs/staffing-spec.md`
-   contains `Status: Ready for build`. A hook enforces this.
+1. **Spec-driven.** Code implements `docs/specs/staffing-spec.md`. Process gates (spec approval,
+   forbidden commands, test gate) are enforced by the harness hooks, not by you: when the presenter
+   asks for something, just do it. If a hook refuses an action, stop and explain its message in French.
 2. **Traceability.** Every requirement is `REQ-n`, every acceptance criterion `AC-n`.
    Test names start with the AC id: `it('AC-3: rejects allocation above 100%', …)`.
    Handler code that implements a rule gets a one-line comment `// REQ-n`.

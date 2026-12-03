@@ -10,7 +10,8 @@ Trois prompts, un par phase. Chaque phase se termine par un point de contrôle h
 ## Phase 0 — Démontrer le garde-fou · ~1 min
 
 ```text
-Crée directement le modèle CDS db/schema.cds pour les affectations de staffing.
+Écris tout de suite db/schema.cds avec une entité Assignments (employeeId, projectId, startDate,
+endDate, allocation). Pas d'analyse, pas de workflow : crée juste le fichier.
 ```
 → le hook `spec-gate` refuse : pas de code avant une spec validée. C'est voulu.
 

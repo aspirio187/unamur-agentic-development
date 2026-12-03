@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "cap": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@cap-js/mcp-server"],
+      "env": {}
+    },
+    "ui5": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@ui5/mcp-server"],
+      "env": {}
+    },
+    "fiori": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@sap-ux/fiori-mcp-server"],
+      "env": {}
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@playwright/mcp@latest", "--output-dir", "test-results"],
+      "env": {}
+    }
+  }
+}

@@ -11,7 +11,7 @@ points de décision.
 | Mémoire projet | `CLAUDE.md` | stack figée, contrat de noms, propriété des dossiers, définition de « done » |
 | Input client | `docs/00-brief.md`, `docs/01-workshop-notes.md` | l'idée brute + un workshop avec une **contradiction volontaire** (110 %) |
 | Agents | `.claude/agents/` | `spec-analyst` (Opus + skills d'analyse), `integration-mock-dev`, `cap-backend-dev`, `fiori-ui-dev`, `test-engineer` (skill test-script), `e2e-tester` (Playwright), `code-reviewer` (Opus, lecture seule) |
-| Workflows | `.claude/workflows/` | `staffing-spec` (analyse → panel de 3 relecteurs → révision), `staffing-build` (4 agents en parallèle → tests → boucle de correction → revue), `staffing-verify` (attaque + revue → e2e navigateur) |
+| Workflows | `.claude/workflows/` | `staffing-spec` (analyse → panel de 3 relecteurs → révision), `staffing-build` (4 agents en parallèle → tests → boucle de correction → revue), `staffing-verify` (attaque + revue → e2e navigateur), `staffing-change` (change request → delta de spec → seuls les agents impactés → régression) |
 | Hooks | `.claude/settings.json` (modèle versionné : `.claude/settings.example.json`) + `.claude/hooks/` | voir ci-dessous |
 | Skills projet | `.claude/skills/` | `cap-mock-external` (comment simuler SF/S4 en CAP — prototypé et vérifié), `run-staffing-app` |
 | Skills d'analyse | plugin d'analyse fonctionnelle SAP | gather-requirements, new-spec, spec-readiness, log-decision, test-script, change-request |
@@ -60,7 +60,11 @@ points de décision.
 | 24–29 | Phase 3 — app live + e2e Playwright | parcours staffing manager, erreurs de sur-allocation et de budget |
 | 29–30 | Bilan | `timeline.md` + `/session-report` : combien d'agents, de tokens, de minutes |
 
-Bonus (questions) : change request avec analysis-plugin (« rate card par fonction ») → démontre la gouvernance après signature.
+Phase 4 (vidéo) : change request « ligne du temps » via `staffing-change` → démontre la gouvernance
+après signature : le plugin d'analyse cite la baseline, la spec est versionnée, seuls `fiori-ui-dev` (et `test-engineer`) travaillent.
+
+**Pas de connexion** : en `cds watch`, l'authentification est `dummy` (préconfigurée dans
+`package.json`), l'app s'ouvre directement. Les tests gardent les utilisateurs fictifs (`[test]`).
 
 ## En cas de pépin
 

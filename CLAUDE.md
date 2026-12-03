@@ -14,7 +14,10 @@ business idea to a running SAP CAP + Fiori elements app, in about 30 minutes.
 - Tests: Jest + `@cap-js/cds-test` in `test/*.test.js`
 - SuccessFactors and S/4HANA are **not** reachable: they are modelled as CAP *external
   services* (`cds.requires`) and **mocked in-process** with CSV data. See skill `cap-mock-external`.
-- No HANA, no XSUAA, no MTA, no deployment. Mocked auth (`alice` = staffing manager).
+- No HANA, no XSUAA, no MTA, no deployment.
+- Auth is pre-configured in `package.json` — **do not change it**: `cds watch` (profile development)
+  uses `dummy` auth, so the browser never asks for credentials; tests (profile test) use `mocked`
+  users (`alice` = `StaffingManager`, others without role). `@requires` still works in tests.
 
 ## Contract (fixed names — every agent relies on these)
 
@@ -57,6 +60,10 @@ Fiori app preview: http://localhost:4004/staffing/webapp/index.html (or the link
    Handler code that implements a rule gets a one-line comment `// REQ-n`.
 3. **Keep it small.** This is a 30-minute demo. Prefer CDS annotations over custom code,
    Fiori elements over freestyle UI, one handler file. No extra libraries.
+   **One allowed exception — visual timeline / planning board:** Fiori elements has no Gantt
+   floorplan, so a timeline is built as an Object Page *custom section* with a `sap.m.PlanningCalendar`
+   (bars from start to end date, colour by status). A sorted list is **not** a timeline: never
+   downgrade a timeline ask to a table.
 4. **Stay in your folders** (table above). Need a change elsewhere? Say so in your final report.
 5. **Done means:** `npx cds compile srv` passes, `npm test` is green, and the app starts.
 6. Write code, CDS and specs in **English**; talk to the presenter in **French**.

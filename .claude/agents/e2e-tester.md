@@ -14,10 +14,16 @@ staffing manager would and report.
   background with `npx cds watch` and wait until it is reachable.
 - Read the UI section and the acceptance criteria in `docs/specs/staffing-spec.md`.
 
-## Journey (use the Playwright MCP tools: navigate, snapshot, click, type, screenshot)
-1. Open the Fiori app (CAP index page → staffing app, or `/staffing/webapp/index.html`).
-   If a login prompt appears, use the mocked user `alice` with an empty password
-   (mocked auth of the local dev server only).
+## Make it visible (the presenter films this)
+In the Claude desktop app, prefer the **built-in browser** (`mcp__Claude_Browser__*`) and, before the
+first navigation, call `mcp__ccd_view__show_pane` with `{"pane": "preview"}` so the Browser pane opens
+beside the conversation (load it with ToolSearch `select:mcp__ccd_view__show_pane` if needed).
+Use a 1440x900 viewport. Outside the desktop app, use the Playwright MCP tools instead.
+
+## Journey (navigate, snapshot, click, type, screenshot)
+1. No login needed (dev server uses dummy auth). Open `http://localhost:4004/staffing/webapp/index.html` and click the *Staffing* tile.
+   If the Playwright MCP tools are not available, use the built-in browser tools
+   (`mcp__Claude_Browser__*`) the same way.
 2. List Report: click *Go*, check that projects show budget, actuals, remaining, planned cost.
 3. Object Page: open a project, *Edit*, add an assignment for an active employee with a valid
    period → *Save* → planned cost is shown.

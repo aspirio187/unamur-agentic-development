@@ -1,0 +1,11 @@
+node_modules/
+gen/
+*.db
+.env
+default-env.json
+.claude/settings.json
+.claude/settings.local.json
+.mcp.json
+.claude/logs/
+test-results/
+.playwright-mcp/

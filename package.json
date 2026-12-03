@@ -1,0 +1,50 @@
+{
+  "name": "unamur-staffing",
+  "version": "0.1.0",
+  "description": "Employee Staffing demo - SAP CAP + Fiori elements, SuccessFactors & S/4HANA mocked. Built live by Claude Code agents.",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "test": "jest --silent"
+  },
+  "dependencies": {
+    "@sap/cds": "^10",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1",
+    "@cap-js/sqlite": "^3",
+    "@sap/cds-dk": "^10",
+    "jest": "^29"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 30000,
+    "testMatch": [
+      "**/test/**/*.test.js"
+    ]
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": ":memory:"
+        }
+      },
+      "SFEmployeeService": {
+        "kind": "odata",
+        "model": "srv/external/SFEmployeeService"
+      },
+      "S4BudgetService": {
+        "kind": "odata",
+        "model": "srv/external/S4BudgetService"
+      }
+    }
+  }
+}

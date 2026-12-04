@@ -27,6 +27,13 @@
     "testTimeout": 30000,
     "testMatch": [
       "**/test/**/*.test.js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/.claude/"
+    ],
+    "watchPathIgnorePatterns": [
+      "/.claude/"
     ]
   },
   "cds": {
@@ -65,6 +72,9 @@
           "kind": "mocked"
         }
       }
+    },
+    "features": {
+      "mocked_bindings": false
     }
   }
 }

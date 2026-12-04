@@ -19,6 +19,13 @@ else if (!/ready for build/i.test(status)) next = 'Phase 1 - waiting for the pre
 else if (!exists('srv/staffing-service.cds')) next = 'Phase 2 - build: run the `staffing-build` workflow.'
 else next = 'Phase 3 - verify: run `staffing-verify` or the e2e-tester agent.'
 
+if (!exists('node_modules')) {
+  console.log(`## WARNING - node_modules missing in ${ROOT}
+This session probably runs in a fresh git worktree. The validation hooks and the test gate are
+silently DISABLED and npm test cannot run. Before anything else run: npm install
+(or start the session in the main checkout, without a worktree).`)
+}
+
 console.log(`## Staffing demo - state
 - Spec: ${status}${reqs ? ` (${reqs} REQ, ${acs} AC)` : ''}
 - Backend: ${exists('srv/staffing-service.cds') ? 'present' : 'not built'} | Mocks: ${exists('srv/external') && fs.readdirSync(path.join(ROOT, 'srv/external')).length ? 'present' : 'not built'} | UI: ${exists('app/staffing') ? 'present' : 'not built'} | Test files: ${tests}

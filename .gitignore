@@ -9,3 +9,6 @@ default-env.json
 .claude/logs/
 test-results/
 .playwright-mcp/
+coverage/
+.claude/worktrees/
+.claude/launch.json

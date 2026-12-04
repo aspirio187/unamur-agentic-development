@@ -1,0 +1,7 @@
+wbsElement;projectName;budget;actualCosts;currency;costCenter
+P-1001.01;ERP Rollout Namur;200000.00;50000.00;EUR;CC100
+P-1002.01;Data Platform;120000.00;30000.00;EUR;CC200
+P-1003.01;Fiori Launchpad Brussels;80000.00;20000.00;EUR;CC300
+P-1004.01;Finance Close;60000.00;10000.00;EUR;CC400
+P-1005.01;Legacy Archive;50000.00;45000.00;EUR;CC500
+P-1006.01;Intranet Refresh;40000.00;37000.00;EUR;CC600

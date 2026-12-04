@@ -1,0 +1,46 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified">
+    <PlanningCalendar
+        id="timelineCalendar"
+        viewKey="TwoWeeks"
+        showRowHeaders="true"
+        appointmentsVisualization="Filled"
+        legend="timelineLegend"
+        rows="{path: 'assignments'}"
+        width="100%">
+        <customData>
+            <core:CustomData key="staffingTimeline" value="true"/>
+        </customData>
+        <dependents>
+            <PlanningCalendarLegend id="timelineLegend" appointmentItemsHeader="Status">
+                <appointmentItems>
+                    <u:CalendarLegendItem text="Draft" type="Type08"/>
+                    <u:CalendarLegendItem text="Confirmed" type="Type06"/>
+                    <u:CalendarLegendItem text="Rejected" type="Type03"/>
+                </appointmentItems>
+            </PlanningCalendarLegend>
+        </dependents>
+        <views>
+            <PlanningCalendarView key="TwoWeeks" intervalType="Day" description="2 weeks"
+                intervalsS="7" intervalsM="14" intervalsL="14" showSubIntervals="false"/>
+            <PlanningCalendarView key="Month" intervalType="Day" description="1 month"
+                intervalsS="7" intervalsM="14" intervalsL="31" showSubIntervals="false"/>
+        </views>
+        <rows>
+            <PlanningCalendarRow
+                title="{employeeName}"
+                text="{role}">
+                <appointments>
+                    <u:CalendarAppointment
+                        title="{parts: ['role', 'allocation'], type: 'unamur.staffing.ext.fragment.Timeline.Title'}"
+                        text="{status}"
+                        startDate="{path: 'startDate', type: 'unamur.staffing.ext.fragment.Timeline.StartDate'}"
+                        endDate="{path: 'endDate', type: 'unamur.staffing.ext.fragment.Timeline.EndDate'}"
+                        type="{path: 'status', type: 'unamur.staffing.ext.fragment.Timeline.Status'}"/>
+                </appointments>
+            </PlanningCalendarRow>
+        </rows>
+    </PlanningCalendar>
+</core:FragmentDefinition>

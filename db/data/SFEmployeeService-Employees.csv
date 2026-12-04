@@ -1,0 +1,13 @@
+userId;firstName;lastName;email;jobTitle;department;location;skills;standardFTE;employmentStatus
+E001;Emma;Lambert;emma.lambert@mosa.example;SAP Consultant;Delivery;Namur;SAP FI, SAP CO, Fiori;100;Active
+E002;Noah;Peeters;noah.peeters@mosa.example;Solution Architect;Architecture;Brussels;SAP BTP, CAP, Integration;100;Active
+E003;Lucas;Martin;lucas.martin@mosa.example;Developer;Development;Namur;JavaScript, Node.js, CAP, Fiori;100;Active
+E004;Louise;Dupont;louise.dupont@mosa.example;Functional Consultant;Delivery;Brussels;SAP MM, SAP SD, Fiori;80;Active
+E005;Arthur;Leroy;arthur.leroy@mosa.example;Developer;Development;Namur;ABAP, RAP, CDS;100;OnLeave
+E006;Chloe;Simon;chloe.simon@mosa.example;Project Manager;PMO;Brussels;Scrum, SAP Activate, Budgeting;100;Active
+E007;Hugo;Laurent;hugo.laurent@mosa.example;Data Engineer;Data;Namur;SQL, SAP Datasphere, Python;100;Active
+E008;Lea;Michel;lea.michel@mosa.example;UX Designer;Design;Brussels;Figma, Fiori Design, UX Research;100;Active
+E009;Jules;Lefebvre;jules.lefebvre@mosa.example;SAP Consultant;Delivery;Namur;SAP FI, SAP CO, SAP Group Reporting;100;Terminated
+E010;Alice;Dubois;alice.dubois@mosa.example;Business Analyst;Delivery;Brussels;Requirements, Process Modelling, SAP FI;100;Active
+E011;Victor;Mertens;victor.mertens@mosa.example;Developer;Development;Namur;TypeScript, CAP, SAPUI5;100;Active
+E012;Nina;Jacobs;nina.jacobs@mosa.example;Architect;Architecture;Brussels;SAP BTP, Security, Integration Suite;100;Active
